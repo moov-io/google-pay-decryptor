@@ -33,7 +33,7 @@ import (
 	"github.com/moov-io/google-pay-decryptor/decrypt/types"
 )
 
-// https://developers.google.com/pay/api/processors/guides/implementation/validate-decryption-google
+// Root signing key URLs: https://developers.google.com/pay/api/web/guides/resources/payment-data-cryptography#root-signing-keys
 const (
 	TestRootKeysUrl              = "https://payments.developers.google.com/paymentmethodtoken/test/keys.json"
 	ProductionRootKeysUrl        = "https://payments.developers.google.com/paymentmethodtoken/keys.json"

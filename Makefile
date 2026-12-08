@@ -1,22 +1,6 @@
+.PHONY: all test check clean install update
 
-
-PLATFORM=$(shell uname -s | tr '[:upper:]' '[:lower:]')
-PWD := $(shell pwd)
-
-ifndef VERSION
-	VERSION := $(shell git describe --tags --abbrev=0)
-endif
-
-COMMIT_HASH :=$(shell git rev-parse --short HEAD)
-DEV_VERSION := dev-${COMMIT_HASH}
-
-USERID := $(shell id -u $$USER)
-GROUPID:= $(shell id -g $$USER)
-
-export PROJECT_ROOT := $(PWD)
-export GOPRIVATE=github.com/moov-io
-
-all: install update build
+all: test
 
 .PHONY: install
 install:
@@ -25,17 +9,8 @@ install:
 update:
 	go mod tidy
 
-build:
-	go build -ldflags "-X github.com/moov-io/google-pay-decryptor.Version=${VERSION}" -o bin/google-pay-decryptor github.com/moov-io/google-pay-decryptor/cmd/google-pay-decryptor
-
-
 .PHONY: check
 check: test
-
-# Extra utilities not needed for building
-
-run: update build
-	./bin/google-pay-decryptor
 
 test: update
 	go test -cover github.com/moov-io/google-pay-decryptor/...

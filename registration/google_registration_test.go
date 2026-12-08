@@ -23,7 +23,8 @@ const googleRegTestPrivateKey2 = "../keys/pk8_2.pem" // Secondary key for testin
 const googleRegTestPrivateKeyBad = "../keys/pk8_bad.pem"
 const googleRegTestPrivateKeyBad2 = "../keys/pk8_bad2.pem"
 
-// Test Payloads from Google Token Generator: https://developers.google.com/pay/api/processors/guides/test-and-validation/token-generator
+// Test payloads from Google. The processor token-generator page is not publicly available.
+// For local tokens, use the testtoken package.
 const testPayloadJSON = ``
 
 // For testing with Google, update with payload from Google
